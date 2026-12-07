@@ -619,11 +619,156 @@
     .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
     .to-top:hover { border-color: var(--accent-line); color: var(--accent); }
 
+
+    /* FEATURED PROJECT: DOC AI OFFLINE */
+    .featured {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px;
+      overflow: hidden; margin-bottom: 26px; position: relative; transition: border-color .3s, box-shadow .3s;
+    }
+    .featured:hover { border-color: var(--accent-line); box-shadow: 0 24px 70px var(--accent-glow); }
+    .featured::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(620px circle at 88% 8%, rgba(94,92,230,.16), transparent 60%),
+                  radial-gradient(520px circle at 0% 100%, rgba(48,209,88,.08), transparent 60%);
+    }
+    .feat-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; padding: 40px; position: relative; }
+    .feat-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .feat-badge {
+      font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 5px 11px; border-radius: 100px; display: inline-flex; align-items: center; gap: 7px;
+      color: var(--accent); background: var(--accent-glow); border: 1px solid var(--accent-line);
+    }
+    .feat-badge.green { color: var(--green); background: rgba(48,209,88,.1); border-color: rgba(48,209,88,.35); }
+    .feat-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: daiPulse 1.6s ease-in-out infinite; }
+    @keyframes daiPulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+    .feat-title { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; margin-bottom: 12px; }
+    .feat-lead { color: var(--text-dim); font-size: .95rem; margin-bottom: 26px; }
+    .feat-sub { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; }
+
+    .version-toggle {
+      display: inline-flex; padding: 4px; border-radius: 12px; position: relative; margin-bottom: 16px;
+      background: var(--chip); border: 1px solid var(--border);
+    }
+    .version-toggle button {
+      position: relative; z-index: 1; background: none; border: none; cursor: pointer;
+      color: var(--text-dim); font: 600 .8rem 'Inter', sans-serif; padding: 8px 14px; border-radius: 9px; transition: color .25s;
+    }
+    .version-toggle button.active { color: #fff; }
+    .version-pill {
+      position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 9px;
+      background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+      transition: transform .4s cubic-bezier(.2,.8,.2,1), width .4s cubic-bezier(.2,.8,.2,1);
+    }
+    .flow { display: flex; align-items: center; margin-bottom: 14px; transition: opacity .25s, transform .25s; }
+    .flow.swap { opacity: 0; transform: translateY(6px); }
+    .flow-node {
+      flex: 1 1 0; min-width: 0; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 6px; text-align: center; transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .flow-node svg { width: 20px; height: 20px; margin: 0 auto 6px; display: block; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .flow-node.net svg { stroke: #ff9f0a; }
+    .flow-node b { display: block; font-size: .72rem; line-height: 1.25; }
+    .flow-node small { display: block; font-size: .64rem; color: var(--text-dim); line-height: 1.3; margin-top: 2px; }
+    .flow-node.lit { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); transform: translateY(-3px); }
+    .flow-node.fail { border-color: #ff453a; box-shadow: 0 0 0 3px rgba(255,69,58,.15); }
+    .flow-link { flex: 0 0 16px; height: 2px; position: relative; overflow: hidden; background: var(--border-strong); }
+    .flow-link::after {
+      content: ''; position: absolute; top: 0; left: -50%; width: 50%; height: 100%;
+      background: var(--accent); animation: flowDot 1.3s linear infinite;
+    }
+    .flow-link.net { background: repeating-linear-gradient(90deg, #ff9f0a 0 3px, transparent 3px 6px); }
+    .flow-link.net::after { background: #ff9f0a; }
+    @keyframes flowDot { to { left: 100%; } }
+    .flow-note { font-size: .84rem; color: var(--text-dim); margin-bottom: 26px; min-height: 4.2em; transition: opacity .25s; }
+    .flow-note.swap { opacity: 0; }
+
+    .feat-points { list-style: none; display: grid; gap: 9px; margin-bottom: 24px; }
+    .feat-points li { font-size: .87rem; color: var(--text-dim); padding-left: 26px; position: relative; }
+    .feat-points li::before {
+      content: ''; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent-glow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%230a84ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;
+    }
+    .feat-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .feat-stat { background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .feat-stat .n { font-size: 1.55rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    .feat-stat .l { font-size: .72rem; color: var(--text-dim); line-height: 1.35; margin-top: 4px; }
+    .feat-repos { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+    .repo-card {
+      display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 14px;
+      background: var(--bg-2); border: 1px solid var(--border); transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .repo-card:hover { border-color: var(--accent-line); transform: translateY(-3px); box-shadow: 0 12px 30px var(--accent-glow); }
+    .repo-card b { display: flex; align-items: center; gap: 7px; font-size: .8rem; font-weight: 700; word-break: break-word; }
+    .repo-card b svg { width: 15px; height: 15px; flex: none; }
+    .repo-card small { font-size: .7rem; color: var(--text-dim); line-height: 1.4; }
+    .repo-tag {
+      align-self: flex-start; font-size: .6rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 100px; color: #ff9f0a; background: rgba(255,159,10,.12); border: 1px solid rgba(255,159,10,.3);
+    }
+    .repo-tag.v2 { color: var(--accent); background: var(--accent-glow); border-color: var(--accent-line); }
+    .repo-tag.py { color: #ffd60a; background: rgba(255,214,10,.1); border-color: rgba(255,214,10,.3); }
+    [data-theme="light"] .repo-tag.py { color: #a07800; }
+    .feat-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+
+    /* Live demo phone */
+    .dai-demo { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .dai-demo .iphone { width: 286px; height: 590px; animation: none; }
+    .dai-screen { display: flex; flex-direction: column; height: 100%; padding: 46px 12px 12px; gap: 9px; font-size: .74rem; }
+    .dai-status { position: absolute; top: 15px; left: 24px; right: 22px; display: flex; justify-content: space-between; align-items: center; font-size: .66rem; font-weight: 700; z-index: 2; }
+    .dai-status svg { width: 13px; height: 13px; fill: #fff; vertical-align: -2px; }
+    .dai-doc { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 13px; background: rgba(255,255,255,.08); }
+    .dai-doc .ico { width: 26px; height: 32px; border-radius: 5px; background: #ff453a; display: grid; place-items: center; font-size: .5rem; font-weight: 800; flex: none; }
+    .dai-doc b { display: block; font-size: .76rem; }
+    .dai-doc span { font-size: .64rem; opacity: .6; }
+    .dai-pages { display: flex; gap: 7px; }
+    .dai-page {
+      flex: 1; height: 54px; border-radius: 7px; background: rgba(255,255,255,.92); position: relative; padding: 7px 6px;
+      border: 2px solid transparent; transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .dai-page i { display: block; height: 3px; border-radius: 2px; background: #c7c7cc; margin-bottom: 4px; }
+    .dai-page i:nth-child(2) { width: 80%; } .dai-page i:nth-child(3) { width: 60%; }
+    .dai-page em { position: absolute; bottom: 3px; right: 5px; font-size: .52rem; font-style: normal; color: #8e8e93; font-weight: 700; }
+    .dai-page.hit { border-color: #30d158; transform: translateY(-3px); box-shadow: 0 6px 16px rgba(48,209,88,.35); }
+    .dai-page.hit i:nth-child(1) { background: #ffd60a; }
+    .dai-chat { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px; scrollbar-width: none; }
+    .dai-chat::-webkit-scrollbar { display: none; }
+    .dai-hint { margin: auto 6px; text-align: center; opacity: .55; font-size: .72rem; line-height: 1.5; }
+    .dai-q { align-self: flex-end; max-width: 85%; background: #0a84ff; padding: 7px 11px; border-radius: 15px 15px 4px 15px; animation: daiIn .3s ease; }
+    .dai-steps { display: grid; gap: 5px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.06); animation: daiIn .3s ease; }
+    .dai-step { display: flex; align-items: center; gap: 7px; font-size: .66rem; opacity: .45; transition: opacity .2s; }
+    .dai-step.on, .dai-step.ok, .dai-step.no { opacity: 1; }
+    .dai-step .st { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.4); flex: none; display: grid; place-items: center; font-size: .5rem; font-weight: 900; }
+    .dai-step.on .st { border-color: #64d2ff; border-top-color: transparent; animation: daiSpin .7s linear infinite; }
+    .dai-step.ok .st { background: #30d158; border-color: #30d158; }
+    .dai-step.ok .st::after { content: '✓'; color: #000; }
+    .dai-step.no .st { background: #ff453a; border-color: #ff453a; }
+    .dai-step.no .st::after { content: '✕'; color: #fff; }
+    .dai-step.skip { opacity: .3; text-decoration: line-through; }
+    @keyframes daiSpin { to { transform: rotate(360deg); } }
+    .dai-a { background: rgba(255,255,255,.94); color: #1d1d1f; padding: 10px 11px; border-radius: 15px 15px 15px 4px; max-width: 94%; animation: daiIn .35s ease; }
+    .dai-a .eng { font-size: .58rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #0a84ff; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+    .dai-a.none .eng { color: #ff453a; }
+    .dai-a p { font-size: .76rem; line-height: 1.45; font-weight: 500; }
+    .dai-cite { margin-top: 7px; padding: 6px 8px; border-radius: 8px; background: #f2f2f7; border-left: 3px solid #30d158; font-size: .64rem; color: #3a3a3c; line-height: 1.4; }
+    .dai-cite b { color: #248a3d; font-weight: 700; margin-right: 3px; }
+    .dai-why { margin-top: 6px; font-size: .64rem; color: #6e6e73; line-height: 1.4; }
+    @keyframes daiIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .dai-qs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 340px; }
+    .dai-qs button {
+      font: 600 .74rem 'Inter', sans-serif; padding: 7px 12px; border-radius: 100px; cursor: pointer;
+      background: var(--chip); color: var(--text); border: 1px solid var(--border); transition: all .2s;
+    }
+    .dai-qs button:hover:not(:disabled) { border-color: var(--accent-line); color: var(--accent); background: var(--accent-glow); }
+    .dai-qs button:disabled { opacity: .45; cursor: default; }
+    .dai-qs button.trick { border-style: dashed; }
+    .dai-caption { font-size: .72rem; color: var(--text-dim); text-align: center; }
+
     /* RESPONSIVE */
     @media (max-width: 900px) {
       .build-grid { grid-template-columns: 1fr; }
       .phone-wrap { position: static; }
       .projects-grid, .two-col { grid-template-columns: 1fr; }
+      .feat-grid { grid-template-columns: 1fr; padding: 28px; }
     }
     @media (max-width: 768px) {
       section { padding: 80px 16px; }
@@ -642,6 +787,16 @@
       .code-body { font-size: .7rem; }
       .scroll-cue { display: none; }
       .info-card { flex-direction: column; }
+      .feat-grid { padding: 22px 18px; gap: 32px; }
+      .flow { flex-wrap: wrap; gap: 8px; }
+      .flow-node { flex: 1 1 30%; }
+      .flow-link { display: none; }
+      .version-toggle { display: flex; width: 100%; }
+      .feat-repos { grid-template-columns: 1fr; }
+      .version-toggle button { flex: 1; font-size: .74rem; padding: 8px 6px; }
+      .feat-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .feat-stat { padding: 12px; }
+      .feat-stat .n { font-size: 1.25rem; }
     }
     @media (max-width: 420px) {
       .about-stats { gap: 12px; }
@@ -931,7 +1086,7 @@
       </div>
       <div class="skill-group reveal" style="--i:2">
         <h3><span class="sq" style="background:#0a84ff"></span>Apple Frameworks</h3>
-        <div class="skill-tags"><span class="skill-tag">SwiftUI</span><span class="skill-tag">UIKit</span><span class="skill-tag">Combine</span><span class="skill-tag">Swift Concurrency</span><span class="skill-tag">ActivityKit</span><span class="skill-tag">BackgroundTasks</span><span class="skill-tag">Core Data</span><span class="skill-tag">AVFoundation</span><span class="skill-tag">WebKit</span><span class="skill-tag">Keychain</span><span class="skill-tag">APNs</span></div>
+        <div class="skill-tags"><span class="skill-tag">SwiftUI</span><span class="skill-tag">UIKit</span><span class="skill-tag">Combine</span><span class="skill-tag">Swift Concurrency</span><span class="skill-tag">ActivityKit</span><span class="skill-tag">BackgroundTasks</span><span class="skill-tag">Core Data</span><span class="skill-tag">AVFoundation</span><span class="skill-tag">WebKit</span><span class="skill-tag">Keychain</span><span class="skill-tag">APNs</span><span class="skill-tag">PDFKit</span><span class="skill-tag">Vision (OCR)</span></div>
       </div>
       <div class="skill-group reveal" style="--i:3">
         <h3><span class="sq" style="background:#bf5af2"></span>AR, 3D &amp; Hardware</h3>
@@ -949,6 +1104,10 @@
         <h3><span class="sq" style="background:#30d158"></span>Tools &amp; Release</h3>
         <div class="skill-tags"><span class="skill-tag">Xcode</span><span class="skill-tag">Git &amp; GitHub</span><span class="skill-tag">Swift Package Manager</span><span class="skill-tag">CocoaPods</span><span class="skill-tag">TestFlight</span><span class="skill-tag">App Store Connect</span><span class="skill-tag">Sentry</span><span class="skill-tag">Mixpanel</span></div>
       </div>
+      <div class="skill-group reveal" style="--i:7">
+        <h3><span class="sq" style="background:#ff375f"></span>On-Device AI &amp; Backend</h3>
+        <div class="skill-tags"><span class="skill-tag">Apple Foundation Models</span><span class="skill-tag">RAG</span><span class="skill-tag">SQLite FTS5 (BM25)</span><span class="skill-tag">Swift Testing</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Ollama</span><span class="skill-tag">Python</span><span class="skill-tag">Claude Code</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -958,6 +1117,75 @@
   <div class="section-inner">
     <div class="section-label reveal">Projects</div>
     <div class="section-title reveal" style="--i:1">Side Projects</div>
+    <div class="featured reveal" style="--i:2" id="docai">
+      <div class="feat-grid">
+        <div>
+          <div class="feat-badges">
+            <span class="feat-badge">Featured · On-device AI</span>
+            <span class="feat-badge green"><span class="dot"></span>Works in Airplane Mode</span>
+          </div>
+          <h3 class="feat-title">Doc AI Offline — <span class="grad-text">ask your PDFs anything</span></h3>
+          <p class="feat-lead">An iPhone app that answers questions about your PDFs with the exact page for every answer. It runs <strong>fully on the device</strong> with Apple Foundation Models, PDFKit and Vision OCR, so documents never leave the iPhone.</p>
+
+          <div class="feat-sub">How it evolved</div>
+          <div class="version-toggle" role="tablist" aria-label="Project version">
+            <span class="version-pill" id="versionPill"></span>
+            <button role="tab" data-v="v1">v1 · iPhone + Mac server</button>
+            <button role="tab" data-v="v2" class="active">v2 · Fully on-device</button>
+          </div>
+          <div class="flow" id="daiFlow"></div>
+          <p class="flow-note" id="daiNote"></p>
+
+          <ul class="feat-points">
+            <li>Answers only from the selected PDF, with the file name and page number for every quote.</li>
+            <li>Never makes things up: every quote is checked against the stored page, otherwise it says <em>“The document does not say.”</em></li>
+            <li>Reads scanned and color pages with Vision OCR; re-reads garbled text layers automatically.</li>
+            <li>Exact answers from large results tables: lookups, counts, ranges, top-N and averages, with Share.</li>
+            <li>Summarizes long PDFs section by section to fit the on-device model’s 4,096-token context.</li>
+          </ul>
+
+          <div class="feat-stats">
+            <div class="feat-stat"><div class="n grad-text" data-count="43">0</div><div class="l">automated tests, passing on iPhone 17 Pro</div></div>
+            <div class="feat-stat"><div class="n grad-text" data-count="0">0</div><div class="l">network calls in v2</div></div>
+            <div class="feat-stat"><div class="n grad-text" data-count="5" data-suffix="K+">0</div><div class="l">pages in one PDF, indexed and searched</div></div>
+          </div>
+
+          <div class="feat-sub">Source code</div>
+          <div class="feat-repos">
+            <a class="repo-card" href="https://github.com/Kowshi1101/AI-Document-Assistant-Offline" target="_blank" rel="noopener">
+              <span class="repo-tag v2">v2 · iPhone app</span>
+              <b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>AI-Document-Assistant-Offline</b>
+              <small>Fully on-device: Swift, Foundation Models, PDFKit, Vision, SQLite FTS5</small>
+            </a>
+          </div>
+
+          <div class="feat-foot">
+            <div class="project-tech"><span>Swift</span><span>SwiftUI</span><span>Foundation Models</span><span>PDFKit</span><span>Vision OCR</span><span>SQLite FTS5</span><span>Swift Concurrency</span><span>MVVM</span><span>Swift Testing</span><span>FastAPI</span><span>Ollama</span><span>Python</span></div>
+          </div>
+        </div>
+
+        <div class="dai-demo">
+          <div class="iphone">
+            <div class="iphone-screen">
+              <div class="island"></div>
+              <div class="dai-status"><span>9:41</span><span><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg> Offline</span></div>
+              <div class="dai-screen">
+                <div class="dai-doc"><div class="ico">PDF</div><div><b>shop-guide.pdf</b><span>3 pages · searching only this PDF</span></div></div>
+                <div class="dai-pages" id="daiPages">
+                  <div class="dai-page"><i></i><i></i><i></i><em>1</em></div>
+                  <div class="dai-page"><i></i><i></i><i></i><em>2</em></div>
+                  <div class="dai-page"><i></i><i></i><i></i><em>3</em></div>
+                </div>
+                <div class="dai-chat" id="daiChat"><div class="dai-hint">Tap a question below to watch the app answer it on the iPhone.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dai-qs" id="daiQs"></div>
+          <div class="dai-caption">Live demo with a sample PDF · dashed question tries to trick it</div>
+        </div>
+      </div>
+    </div>
+
     <div class="projects-grid">
       <div class="project-card reveal" style="--i:2">
         <div class="project-visual pv-lidar">
@@ -1140,7 +1368,7 @@
   $$('.reveal').forEach(el => io.observe(el));
 
   /* Typed roles */
-  const roles = ['production mobile apps', '360° camera capture', 'resilient background uploads', 'Live Activities', 'AR experiences with ARKit', 'Android apps with Kotlin'];
+  const roles = ['production mobile apps', '360° camera capture', 'resilient background uploads', 'Live Activities', 'AR experiences with ARKit', 'offline AI with Foundation Models', 'Android apps with Kotlin'];
   const typed = $('#typed');
   if (!reduceMotion) {
     let ri = 0, ci = roles[0].length, deleting = true;
@@ -1215,10 +1443,129 @@
   if (!reduceMotion) { setInterval(createFloatingIcon, 2200); for (let i = 0; i < 8; i++) setTimeout(createFloatingIcon, i * 400); }
 
   /* Skills marquee */
-  const row1 = ['Swift', 'SwiftUI', 'UIKit', 'Combine', 'Swift Concurrency', 'ARKit', 'RealityKit', 'SceneKit', 'Core Data', 'ActivityKit', 'WebKit', 'AVFoundation'];
-  const row2 = ['Kotlin', 'Android Studio', 'Clean Architecture', 'MVVM', 'Redux', 'URLSession', 'Insta360 SDK', 'Bluetooth LE', 'Mapbox', 'Firebase', 'APNs', 'SPM', 'Sentry', 'Mixpanel', 'Python'];
+  const row1 = ['Swift', 'SwiftUI', 'UIKit', 'Combine', 'Swift Concurrency', 'ARKit', 'RealityKit', 'SceneKit', 'Core Data', 'ActivityKit', 'WebKit', 'AVFoundation', 'Foundation Models', 'PDFKit', 'Vision'];
+  const row2 = ['Kotlin', 'Android Studio', 'Clean Architecture', 'MVVM', 'Redux', 'URLSession', 'Insta360 SDK', 'Bluetooth LE', 'Mapbox', 'Firebase', 'APNs', 'SPM', 'Sentry', 'Mixpanel', 'Python', 'FastAPI', 'Ollama', 'SQLite FTS5'];
   const fill = (el, items) => { const html = items.map(t => `<span class="chip">${t}</span>`).join(''); el.innerHTML = html + html; };
   fill($('#marquee1'), row1); fill($('#marquee2'), row2);
+
+
+  /* Doc AI Offline: version toggle + live demo */
+  (() => {
+    const root = $('#docai'); if (!root) return;
+    const icons = {
+      doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+      db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+      spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+      shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+      check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/>',
+      phone: '<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/>',
+      wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M6 12.5a9 9 0 0 1 12 0M9.5 16a4 4 0 0 1 5 0"/><circle cx="12" cy="19" r=".8"/>',
+      server: '<rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/>',
+      cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/>'
+    };
+    const versions = {
+      v1: {
+        nodes: [['phone','iPhone app','PDFKit + Vision'],['wifi','Wi-Fi · REST','same network',1],['server','FastAPI','Python on Mac'],['db','SQLite FTS5','page search'],['cpu','Ollama','local LLM on Mac']],
+        links: [1, 1, 0, 0],
+        note: '<strong>v1 · iPhone + Mac server.</strong> The app read PDFs on the phone, then sent pages and questions over Wi-Fi to a <strong>Python FastAPI</strong> server that searched SQLite and asked <strong>Ollama</strong> (qwen2.5) on my Mac. It worked, but only near that Mac.'
+      },
+      v2: {
+        nodes: [['doc','PDFKit + Vision','text & OCR'],['db','SQLite FTS5','BM25 search'],['spark','Foundation Models','on-device LLM'],['shield','Quote check','no made-up text'],['check','Answer','with page no.']],
+        links: [0, 0, 0, 0],
+        note: '<strong>v2 · Fully on-device.</strong> I rebuilt it so everything runs on the iPhone: no server, no internet, documents never leave the device, and it can ship on the App Store. Without Apple Intelligence it falls back to quoting the real sentences.'
+      }
+    };
+    const flow = $('#daiFlow'), note = $('#daiNote'), pill = $('#versionPill');
+    const tabs = $$('.version-toggle button', root);
+    let current = 'v2';
+    const renderFlow = v => {
+      const d = versions[v];
+      flow.innerHTML = d.nodes.map((n, i) =>
+        `<div class="flow-node${n[3] ? ' net' : ''}" data-n="${i}"><svg viewBox="0 0 24 24">${icons[n[0]]}</svg><b>${n[1]}</b><small>${n[2]}</small></div>` +
+        (i < d.nodes.length - 1 ? `<div class="flow-link${d.links[i] ? ' net' : ''}"></div>` : '')).join('');
+      note.innerHTML = d.note;
+    };
+    const movePill = () => {
+      const b = tabs.find(t => t.dataset.v === current);
+      pill.style.width = b.offsetWidth + 'px';
+      pill.style.transform = `translateX(${b.offsetLeft}px)`;
+    };
+    const setVersion = v => {
+      if (v === current) return;
+      current = v;
+      tabs.forEach(t => { t.classList.toggle('active', t.dataset.v === v); t.setAttribute('aria-selected', t.dataset.v === v); });
+      movePill();
+      flow.classList.add('swap'); note.classList.add('swap');
+      setTimeout(() => { renderFlow(v); flow.classList.remove('swap'); note.classList.remove('swap'); }, reduceMotion ? 0 : 220);
+    };
+    tabs.forEach(t => t.addEventListener('click', () => setVersion(t.dataset.v)));
+    renderFlow(current); movePill();
+    window.addEventListener('resize', movePill);
+    if (document.fonts) document.fonts.ready.then(movePill);
+
+    const QA = [
+      { q: 'What time does the shop open?', pages: [1], answer: 'The shop opens at nine a.m.',
+        cites: [[1, 'The shop opens at nine a.m. and closes at six p.m.']] },
+      { q: 'Can gift cards be refunded?', pages: [3], answer: 'No. Gift cards cannot be refunded.',
+        cites: [[3, 'Gift cards cannot be refunded or exchanged for cash.']] },
+      { q: 'Summarize this PDF', pages: [1, 2, 3], answer: 'It covers opening hours (9 a.m. to 6 p.m.), the red and blue wall colors, and the gift-card refund rule.',
+        cites: [[1, 'The shop opens at nine a.m. and closes at six p.m.'], [2, 'The walls are painted red and blue.'], [3, 'Gift cards cannot be refunded or exchanged for cash.']] },
+      { q: 'What color is the floor?', pages: [], trick: true, answer: 'The document does not say.',
+        why: 'No page mentions “floor”, so the app refuses to guess instead of inventing an answer.' }
+    ];
+    const chat = $('#daiChat'), pagesEl = $$('.dai-page', root), qs = $('#daiQs');
+    const wait = ms => new Promise(r => setTimeout(r, reduceMotion ? 0 : ms));
+    let busy = false;
+    const lightNode = (i, cls = 'lit') => {
+      if (current !== 'v2') return;
+      $$('.flow-node', flow).forEach(n => n.classList.remove('lit', 'fail'));
+      if (i != null) { const n = $(`.flow-node[data-n="${i}"]`, flow); n && n.classList.add(cls); }
+    };
+    const scrollChat = () => chat.scrollTo({ top: chat.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' });
+
+    async function ask(item) {
+      if (busy) return; busy = true;
+      $$('button', qs).forEach(b => b.disabled = true);
+      pagesEl.forEach(p => p.classList.remove('hit'));
+      chat.innerHTML = '';
+      chat.insertAdjacentHTML('beforeend', `<div class="dai-q">${item.q}</div>`);
+      const labels = ['Searching this PDF · SQLite FTS5', 'Apple on-device model is answering', 'Checking every quote against the page'];
+      chat.insertAdjacentHTML('beforeend', `<div class="dai-steps">${labels.map(l => `<div class="dai-step"><span class="st"></span>${l}</div>`).join('')}</div>`);
+      const steps = $$('.dai-step', chat);
+      scrollChat();
+      await wait(350);
+
+      steps[0].classList.add('on'); lightNode(1); await wait(800);
+      steps[0].classList.remove('on');
+      if (!item.pages.length) {
+        steps[0].classList.add('no'); lightNode(1, 'fail');
+        steps[1].classList.add('skip'); steps[2].classList.add('skip');
+        await wait(350);
+      } else {
+        steps[0].classList.add('ok');
+        item.pages.forEach(n => pagesEl[n - 1].classList.add('hit'));
+        steps[1].classList.add('on'); lightNode(2); await wait(1000);
+        steps[1].classList.remove('on'); steps[1].classList.add('ok');
+        steps[2].classList.add('on'); lightNode(3); await wait(700);
+        steps[2].classList.remove('on'); steps[2].classList.add('ok');
+        lightNode(4);
+      }
+      const cites = (item.cites || []).map(c => `<div class="dai-cite"><b>Page ${c[0]}</b>“${c[1]}”</div>`).join('');
+      const eng = item.trick ? '✕ Nothing made up' : '● Apple on-device model';
+      chat.insertAdjacentHTML('beforeend', `<div class="dai-a${item.trick ? ' none' : ''}"><div class="eng">${eng}</div><p>${item.answer}</p>${cites}${item.why ? `<div class="dai-why">${item.why}</div>` : ''}</div>`);
+      scrollChat();
+      await wait(900); lightNode(null);
+      $$('button', qs).forEach(b => b.disabled = false);
+      busy = false;
+    }
+    qs.innerHTML = QA.map((x, i) => `<button type="button" data-i="${i}"${x.trick ? ' class="trick"' : ''}>${x.q}</button>`).join('');
+    $$('button', qs).forEach(b => b.addEventListener('click', () => ask(QA[+b.dataset.i])));
+
+    let played = false;
+    new IntersectionObserver((es, obs) => es.forEach(e => {
+      if (e.isIntersecting && !played) { played = true; obs.disconnect(); setTimeout(() => ask(QA[0]), 900); }
+    }), { threshold: 0.45 }).observe($('.dai-demo', root));
+  })();
 
   /* LiDAR mesh visual */
   const mesh = $('#mesh');
