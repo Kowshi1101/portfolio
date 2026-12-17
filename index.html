@@ -620,7 +620,7 @@
     .to-top:hover { border-color: var(--accent-line); color: var(--accent); }
 
 
-    /* FEATURED PROJECT: DOC AI OFFLINE */
+    /* FEATURED PROJECT: DOCMATE */
     .featured {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px;
       overflow: hidden; margin-bottom: 26px; position: relative; transition: border-color .3s, box-shadow .3s;
@@ -1148,22 +1148,23 @@
       <div class="feat-grid">
         <div>
           <div class="feat-badges">
-            <span class="feat-badge">Featured · On-device AI</span>
+            <span class="feat-badge">Featured · On-device RAG</span>
             <span class="feat-badge green"><span class="dot"></span>Works in Airplane Mode</span>
           </div>
-          <h3 class="feat-title">Doc AI Offline — <span class="grad-text">ask your PDFs anything</span></h3>
-          <p class="feat-lead">An iPhone app that answers questions about your PDFs with the exact page for every answer. It runs <strong>fully on the device</strong> with Apple Foundation Models, PDFKit and Vision OCR, so documents never leave the iPhone.</p>
+          <h3 class="feat-title">DocMate — <span class="grad-text">Offline PDF Assistant</span></h3>
+          <p class="feat-lead">A fully offline iPhone app that answers questions about your PDFs, built on an <strong>on-device RAG pipeline</strong> (retrieval-augmented generation): PDFKit and Vision OCR extract the text, SQLite search retrieves the relevant pages, and Apple Foundation Models answers with the page for every quote. Documents never leave the iPhone.</p>
 
           <div class="feat-sub">How it evolved</div>
           <div class="version-toggle" role="tablist" aria-label="Project version">
             <span class="version-pill" id="versionPill"></span>
             <button role="tab" data-v="v1">v1 · iPhone + Mac server</button>
-            <button role="tab" data-v="v2" class="active">v2 · Fully on-device</button>
+            <button role="tab" data-v="v2" class="active">v2 · On-device RAG</button>
           </div>
           <div class="flow" id="daiFlow"></div>
           <p class="flow-note" id="daiNote"></p>
 
           <ul class="feat-points">
+            <li>On-device RAG: retrieves only the most relevant pages, so every answer is grounded in your PDF.</li>
             <li>Answers only from the selected PDF, with the file name and page number for every quote.</li>
             <li>Never makes things up: every quote is checked against the stored page, otherwise it says <em>“The document does not say.”</em></li>
             <li>Reads scanned and color pages with Vision OCR; re-reads garbled text layers automatically.</li>
@@ -1182,12 +1183,12 @@
             <a class="repo-card" href="https://github.com/Kowshi1101/AI-Document-Assistant-Offline" target="_blank" rel="noopener">
               <span class="repo-tag v2">v2 · iPhone app</span>
               <b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>AI-Document-Assistant-Offline</b>
-              <small>Fully on-device: Swift, Foundation Models, PDFKit, Vision, SQLite FTS5</small>
+              <small>On-device RAG: Swift, Foundation Models, PDFKit, Vision, SQLite FTS5</small>
             </a>
           </div>
 
           <div class="feat-foot">
-            <div class="project-tech"><span>Swift</span><span>SwiftUI</span><span>Foundation Models</span><span>PDFKit</span><span>Vision OCR</span><span>SQLite FTS5</span><span>Swift Concurrency</span><span>MVVM</span><span>Swift Testing</span><span>FastAPI</span><span>Ollama</span><span>Python</span></div>
+            <div class="project-tech"><span>RAG</span><span>Swift</span><span>SwiftUI</span><span>Foundation Models</span><span>PDFKit</span><span>Vision OCR</span><span>SQLite FTS5</span><span>Swift Concurrency</span><span>MVVM</span><span>Swift Testing</span><span>FastAPI</span><span>Ollama</span><span>Python</span></div>
           </div>
         </div>
 
@@ -1603,7 +1604,7 @@
   fill($('#marquee1'), row1); fill($('#marquee2'), row2);
 
 
-  /* Doc AI Offline: version toggle + live demo */
+  /* DocMate: version toggle + live demo */
   (() => {
     const root = $('#docai'); if (!root) return;
     const icons = {
@@ -1621,12 +1622,12 @@
       v1: {
         nodes: [['phone','iPhone app','PDFKit + Vision'],['wifi','Wi-Fi · REST','same network',1],['server','FastAPI','Python on Mac'],['db','SQLite FTS5','page search'],['cpu','Ollama','local LLM on Mac']],
         links: [1, 1, 0, 0],
-        note: '<strong>v1 · iPhone + Mac server.</strong> The app read PDFs on the phone, then sent pages and questions over Wi-Fi to a <strong>Python FastAPI</strong> server that searched SQLite and asked <strong>Ollama</strong> (qwen2.5) on my Mac. It worked, but only near that Mac.'
+        note: '<strong>v1 · iPhone + Mac server.</strong> The app read PDFs on the phone, then sent pages and questions over Wi-Fi to a <strong>Python FastAPI</strong> server that ran the RAG steps: it searched SQLite and asked <strong>Ollama</strong> (qwen2.5) on my Mac. It worked, but only near that Mac.'
       },
       v2: {
-        nodes: [['doc','PDFKit + Vision','text & OCR'],['db','SQLite FTS5','BM25 search'],['spark','Foundation Models','on-device LLM'],['shield','Quote check','no made-up text'],['check','Answer','with page no.']],
+        nodes: [['doc','PDFKit + Vision','extract text'],['db','SQLite FTS5','retrieve pages'],['spark','Foundation Models','generate answer'],['shield','Quote check','no made-up text'],['check','Answer','with page no.']],
         links: [0, 0, 0, 0],
-        note: '<strong>v2 · Fully on-device.</strong> I rebuilt it so everything runs on the iPhone: no server, no internet, documents never leave the device, and it can ship on the App Store. Without Apple Intelligence it falls back to quoting the real sentences.'
+        note: '<strong>v2 · On-device RAG.</strong> I rebuilt it so the whole RAG pipeline (extract, retrieve, generate) runs on the iPhone: no server, no internet, documents never leave the device, and it can ship on the App Store. Without Apple Intelligence it falls back to quoting the real sentences.'
       }
     };
     const flow = $('#daiFlow'), note = $('#daiNote'), pill = $('#versionPill');
@@ -1683,7 +1684,7 @@
       pagesEl.forEach(p => p.classList.remove('hit'));
       chat.innerHTML = '';
       chat.insertAdjacentHTML('beforeend', `<div class="dai-q">${item.q}</div>`);
-      const labels = ['Searching this PDF · SQLite FTS5', 'Apple on-device model is answering', 'Checking every quote against the page'];
+      const labels = ['Retrieving pages · SQLite FTS5', 'Generating with the on-device model', 'Checking every quote against the page'];
       chat.insertAdjacentHTML('beforeend', `<div class="dai-steps">${labels.map(l => `<div class="dai-step"><span class="st"></span>${l}</div>`).join('')}</div>`);
       const steps = $$('.dai-step', chat);
       scrollChat();
